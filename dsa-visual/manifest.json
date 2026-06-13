@@ -1,7 +1,7 @@
 {
   "name": "dsa-visual",
   "version": "2026-06-14-dist-1",
-  "builtAt": "2026-06-13T21:21:49.254Z",
+  "builtAt": "2026-06-13T23:06:28.698Z",
   "files": [
     {
       "path": "assets/build/JSAV.js",
@@ -9,7 +9,7 @@
     },
     {
       "path": "assets/css/dsa_visual_component.css",
-      "bytes": 8736
+      "bytes": 9017
     },
     {
       "path": "assets/css/images/settings.png",
@@ -69,15 +69,15 @@
     },
     {
       "path": "dsa-visual.css",
-      "bytes": 8736
+      "bytes": 9017
     },
     {
       "path": "dsa-visual.js",
-      "bytes": 14018
+      "bytes": 17047
     },
     {
       "path": "examples/api.html",
-      "bytes": 1040
+      "bytes": 1209
     },
     {
       "path": "examples/embed.html",
@@ -89,7 +89,7 @@
     },
     {
       "path": "examples/static-interactive.html",
-      "bytes": 2200
+      "bytes": 2729
     },
     {
       "path": "input/dsa_algorithm_catalog.js",
@@ -101,7 +101,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 947
+      "bytes": 1297
     }
   ],
   "entry": "dsa-visual.js",

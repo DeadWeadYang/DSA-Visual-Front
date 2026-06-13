@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../dsa-visual.css" />
     <style>
       body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
-      .toolbar { align-items: center; display: flex; gap: 8px; margin-bottom: 12px; }
+      .toolbar { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
       select, button { font-size: 14px; padding: 5px 8px; }
     </style>
   </head>
@@ -17,6 +17,14 @@
         <option value="set">Array Write</option>
       </select>
       <button id="loadDemo" type="button">Load</button>
+      <label>Speed
+        <select id="speedSelect">
+          <option value="220">Slow</option>
+          <option value="150">Normal</option>
+          <option value="90" selected>Fast</option>
+          <option value="50">Very fast</option>
+        </select>
+      </label>
     </div>
     <div id="player"></div>
     <script src="../dsa-visual.js"></script>
@@ -36,14 +44,17 @@
         ].join("\n")
       };
       function loadSelected() {
-        DSAVisual.mount("#player", {
+        window.demoPlayer = DSAVisual.mount("#player", {
           traceText: traces[document.getElementById("demoSelect").value],
           assetsBase: "../assets/",
-          animationSpeed: 120,
+          animationSpeed: Number(document.getElementById("speedSelect").value),
           height: 520
         });
       }
       document.getElementById("loadDemo").onclick = loadSelected;
+      document.getElementById("speedSelect").onchange = function () {
+        if (window.demoPlayer) window.demoPlayer.setAnimationSpeed(Number(this.value));
+      };
       loadSelected();
     </script>
   </body>

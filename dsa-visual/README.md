@@ -3,9 +3,28 @@
 Static embed:
 
 ```html
-<dsa-trace-player src="./trace.jsonl" assets-base="./dsa-visual/assets/"></dsa-trace-player>
+<dsa-trace-player
+  src="./trace.jsonl"
+  assets-base="./dsa-visual/assets/"
+  animation-speed="150">
+</dsa-trace-player>
 <script src="./dsa-visual/dsa-visual.js"></script>
 ```
+
+JS API:
+
+```js
+const player = DSAVisual.mount("#player", {
+  traceText,
+  assetsBase: "./dsa-visual/assets/",
+  animationSpeed: 150
+});
+
+player.setAnimationSpeed(90);
+```
+
+The built-in toolbar also includes a speed selector. Host pages can keep their
+own selector and call `setAnimationSpeed(ms)` on the mounted player.
 
 Interactive input:
 

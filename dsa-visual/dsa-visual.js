@@ -155,6 +155,26 @@
     return Number.isFinite(n) ? n : fallback;
   }
 
+  function initialAnimationSpeed(options) {
+    if (options && options.animationSpeed === false) {
+      return false;
+    }
+    return (options && typeof options.animationSpeed === "number") ? options.animationSpeed : 150;
+  }
+
+  function applyAnimationSpeed(speed) {
+    if (speed === false || !Number.isFinite(Number(speed))) {
+      return;
+    }
+    var value = Number(speed);
+    if (window.JSAV && window.JSAV.ext) {
+      window.JSAV.ext.SPEED = value;
+    }
+    if (window.jQuery) {
+      window.jQuery(document).trigger("jsav-speed-change", value);
+    }
+  }
+
   function parseOptionsFromElement(el) {
     return {
       src: el.getAttribute("src") || "",
@@ -216,6 +236,35 @@
     reload.textContent = "Reload";
     toolbar.appendChild(reload);
 
+    var speedLabel = document.createElement("label");
+    speedLabel.className = "dsa-visual__speed-label";
+    speedLabel.textContent = "Speed";
+    var speedSelect = document.createElement("select");
+    speedSelect.className = "dsa-visual__speed";
+    [
+      [220, "Slow"],
+      [150, "Normal"],
+      [90, "Fast"],
+      [50, "Very fast"]
+    ].forEach(function (item) {
+      var option = document.createElement("option");
+      option.value = String(item[0]);
+      option.textContent = item[1];
+      speedSelect.appendChild(option);
+    });
+    var speedValue = initialAnimationSpeed(options);
+    if (speedValue !== false) {
+      if (!speedSelect.querySelector("option[value='" + String(speedValue) + "']")) {
+        var custom = document.createElement("option");
+        custom.value = String(speedValue);
+        custom.textContent = speedValue + " ms";
+        speedSelect.appendChild(custom);
+      }
+      speedSelect.value = String(speedValue);
+    }
+    speedLabel.appendChild(speedSelect);
+    toolbar.appendChild(speedLabel);
+
     var textarea = document.createElement("textarea");
     textarea.className = "dsa-visual__source";
     textarea.placeholder = "Paste JSONL trace here";
@@ -248,6 +297,7 @@
       status: status,
       toolbar: toolbar,
       reload: reload,
+      speedSelect: speedSelect,
       textarea: textarea,
       viewport: viewport,
       workspace: workspace,
@@ -271,6 +321,7 @@
     this.traceText = "";
     this.inlineTraceText = "";
     this.codeTrace = null;
+    this.animationSpeed = initialAnimationSpeed(this.options);
     var inline = target.querySelector("script[type='application/jsonl'], script[type='text/plain']");
     if (inline) {
       this.inlineTraceText = inline.textContent || "";
@@ -291,7 +342,11 @@
         emit(self.target, "error", { error: err, message: err.message });
       });
     });
+    this.shell.speedSelect.addEventListener("change", function () {
+      self.setAnimationSpeed(Number(self.shell.speedSelect.value));
+    });
     return ensureDependencies(this.options).then(function () {
+      self.setAnimationSpeed(self.animationSpeed, { silent: true });
       return self.load();
     }).catch(function (err) {
       self.setStatus(err.message);
@@ -340,6 +395,34 @@
     return Promise.resolve(this);
   };
 
+  TracePlayer.prototype.setAnimationSpeed = function (speed, opts) {
+    if (speed === false) {
+      this.animationSpeed = false;
+      this.options.animationSpeed = false;
+      return this;
+    }
+    var value = Number(speed);
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error("setAnimationSpeed expects a positive number of milliseconds");
+    }
+    this.animationSpeed = value;
+    this.options.animationSpeed = value;
+    if (this.shell && this.shell.speedSelect) {
+      if (!this.shell.speedSelect.querySelector("option[value='" + String(value) + "']")) {
+        var custom = document.createElement("option");
+        custom.value = String(value);
+        custom.textContent = value + " ms";
+        this.shell.speedSelect.appendChild(custom);
+      }
+      this.shell.speedSelect.value = String(value);
+    }
+    applyAnimationSpeed(value);
+    if (!opts || !opts.silent) {
+      emit(this.target, "speedchange", { animationSpeed: value });
+    }
+    return this;
+  };
+
   TracePlayer.prototype.play = function () {
     var options = this.options;
     var textFromTextarea = this.options.showSourceInput ? this.shell.textarea.value : null;
@@ -350,8 +433,9 @@
     this.shell.viewport.innerHTML = "";
     window.playDSTrace(this.shell.viewport, this.events || [], {
       graphLayout: options.graphLayout || "auto_freeze",
-      animationSpeed: options.animationSpeed
+      animationSpeed: this.animationSpeed
     });
+    this.setAnimationSpeed(this.animationSpeed, { silent: true });
     this.attachCodeTrace();
     this.setStatus("Loaded " + (this.events ? this.events.length : 0) + " events.");
     emit(this.target, "loaded", {
@@ -401,7 +485,8 @@
     if (!el) {
       throw new Error("DSAVisual.mount: target not found");
     }
-    return new TracePlayer(el, options || {});
+    el.__dsaVisual = new TracePlayer(el, options || {});
+    return el.__dsaVisual;
   }
 
   function defineElement() {

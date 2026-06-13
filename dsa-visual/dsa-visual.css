@@ -57,6 +57,23 @@
   background: #f8fafc;
 }
 
+.dsa-visual__speed-label {
+  align-items: center;
+  color: #475569;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.dsa-visual__speed {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  color: #1f2937;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
 .dsa-visual__source {
   border: 1px solid #cbd5e1;
   border-radius: 4px;
