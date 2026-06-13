@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>DSA Visual Static Interactive</title>
+    <link rel="stylesheet" href="../dsa-visual.css" />
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+      .toolbar { align-items: center; display: flex; gap: 8px; margin-bottom: 12px; }
+      select, button { font-size: 14px; padding: 5px 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <select id="demoSelect">
+        <option value="swap">Array Swap</option>
+        <option value="set">Array Write</option>
+      </select>
+      <button id="loadDemo" type="button">Load</button>
+    </div>
+    <div id="player"></div>
+    <script src="../dsa-visual.js"></script>
+    <script>
+      var traces = {
+        swap: [
+          '{"seq":1,"ctx":"static","ds":"array","op":"init","obj":"A","args":{"values":[3,1,2]},"step":false}',
+          '{"seq":2,"ctx":"static","ds":"meta","op":"msg","obj":"_","args":{"text":"纯静态页面：加载预生成 trace。"},"step":true}',
+          '{"seq":3,"ctx":"static","ds":"array","op":"swap","obj":"A","args":{"i":0,"j":1},"step":false}',
+          '{"seq":4,"ctx":"static","ds":"meta","op":"msg","obj":"_","args":{"text":"交换两个元素。"},"step":true}'
+        ].join("\n"),
+        set: [
+          '{"seq":1,"ctx":"static","ds":"array","op":"init","obj":"A","args":{"values":[4,2,5]},"step":false}',
+          '{"seq":2,"ctx":"static","ds":"meta","op":"msg","obj":"_","args":{"text":"set 写入会保留目标高亮。"},"step":true}',
+          '{"seq":3,"ctx":"static","ds":"array","op":"set","obj":"A","args":{"i":1,"v":3},"step":false}',
+          '{"seq":4,"ctx":"static","ds":"meta","op":"msg","obj":"_","args":{"text":"这里没有调用任何后端。"},"step":true}'
+        ].join("\n")
+      };
+      function loadSelected() {
+        DSAVisual.mount("#player", {
+          traceText: traces[document.getElementById("demoSelect").value],
+          assetsBase: "../assets/",
+          animationSpeed: 120,
+          height: 520
+        });
+      }
+      document.getElementById("loadDemo").onclick = loadSelected;
+      loadSelected();
+    </script>
+  </body>
+</html>

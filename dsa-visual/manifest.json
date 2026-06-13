@@ -1,0 +1,110 @@
+{
+  "name": "dsa-visual",
+  "version": "2026-06-14-dist-1",
+  "builtAt": "2026-06-13T21:21:49.254Z",
+  "files": [
+    {
+      "path": "assets/build/JSAV.js",
+      "bytes": 334104
+    },
+    {
+      "path": "assets/css/dsa_visual_component.css",
+      "bytes": 8736
+    },
+    {
+      "path": "assets/css/images/settings.png",
+      "bytes": 417
+    },
+    {
+      "path": "assets/css/images/sound-icon.png",
+      "bytes": 891
+    },
+    {
+      "path": "assets/css/images/sound-off.png",
+      "bytes": 669
+    },
+    {
+      "path": "assets/css/images/spinner.gif",
+      "bytes": 1849
+    },
+    {
+      "path": "assets/css/JSAV.css",
+      "bytes": 19172
+    },
+    {
+      "path": "assets/ext/binary_tree_rotation.js",
+      "bytes": 3185
+    },
+    {
+      "path": "assets/ext/bug_fix.js",
+      "bytes": 1024
+    },
+    {
+      "path": "assets/ext/dsa_code_trace.js",
+      "bytes": 13414
+    },
+    {
+      "path": "assets/ext/ds_trace_player.js",
+      "bytes": 155067
+    },
+    {
+      "path": "assets/lib/dagre.min.js",
+      "bytes": 40720
+    },
+    {
+      "path": "assets/lib/jquery-ui.min.js",
+      "bytes": 240439
+    },
+    {
+      "path": "assets/lib/jquery.min.js",
+      "bytes": 85582
+    },
+    {
+      "path": "assets/lib/jquery.transit.js",
+      "bytes": 23433
+    },
+    {
+      "path": "assets/lib/raphael.js",
+      "bytes": 91408
+    },
+    {
+      "path": "dsa-visual.css",
+      "bytes": 8736
+    },
+    {
+      "path": "dsa-visual.js",
+      "bytes": 14018
+    },
+    {
+      "path": "examples/api.html",
+      "bytes": 1040
+    },
+    {
+      "path": "examples/embed.html",
+      "bytes": 948
+    },
+    {
+      "path": "examples/full-chain.html",
+      "bytes": 2550
+    },
+    {
+      "path": "examples/static-interactive.html",
+      "bytes": 2200
+    },
+    {
+      "path": "input/dsa_algorithm_catalog.js",
+      "bytes": 12384
+    },
+    {
+      "path": "input/dsa_input_helper.js",
+      "bytes": 23263
+    },
+    {
+      "path": "README.md",
+      "bytes": 947
+    }
+  ],
+  "entry": "dsa-visual.js",
+  "css": "dsa-visual.css",
+  "assetsBase": "assets/"
+}

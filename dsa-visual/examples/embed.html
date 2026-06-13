@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>DSA Visual Embed</title>
+    <link rel="stylesheet" href="../dsa-visual.css" />
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+    </style>
+  </head>
+  <body>
+    <dsa-trace-player
+      title="Inline Trace"
+      assets-base="../assets/"
+      animation-speed="120"
+      height="520">
+      <script type="application/jsonl">
+{"seq":1,"ctx":"demo","ds":"array","op":"init","obj":"A","args":{"values":[3,1,2]},"step":false}
+{"seq":2,"ctx":"demo","ds":"meta","op":"msg","obj":"_","args":{"text":"初始化数组 A。"},"step":true}
+{"seq":3,"ctx":"demo","ds":"array","op":"swap","obj":"A","args":{"i":0,"j":1},"step":false}
+{"seq":4,"ctx":"demo","ds":"meta","op":"msg","obj":"_","args":{"text":"交换逆序对 3 和 1。"},"step":true}
+      </script>
+    </dsa-trace-player>
+    <script src="../dsa-visual.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>DSA Visual Full Chain</title>
+    <link rel="stylesheet" href="../dsa-visual.css" />
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+      main { display: grid; gap: 14px; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); }
+      #log { background: #0f172a; color: #e2e8f0; font: 12px Consolas, monospace; padding: 10px; white-space: pre-wrap; }
+      @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section><div id="input"></div><pre id="log">Submit input to /api/traces.</pre></section>
+      <section><div id="player"></div></section>
+    </main>
+    <script src="../input/dsa_algorithm_catalog.js"></script>
+    <script src="../input/dsa_input_helper.js"></script>
+    <script src="../dsa-visual.js"></script>
+    <script>
+      window.DSA_VISUAL_DEMO_CONFIG = window.DSA_VISUAL_DEMO_CONFIG || {
+        apiPath: "/api/traces",
+        assetsBase: "../assets/",
+        sourceBase: "../../",
+        codeTrace: true,
+        animationSpeed: 120
+      };
+      var inputEl = document.getElementById("input");
+      var logEl = document.getElementById("log");
+      var demoConfig = window.DSA_VISUAL_DEMO_CONFIG;
+      DSAVisualInputHelper.mount(inputEl, { algorithmId: "sorting_quick" });
+      inputEl.addEventListener("dsa-input:submit", function (event) {
+        var payload = { algorithmId: event.detail.algorithmId, input: event.detail.input };
+        logEl.textContent = "POST " + demoConfig.apiPath + "\n" + JSON.stringify(payload, null, 2);
+        fetch(demoConfig.apiPath, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json();
+        }).then(function (result) {
+          if (!result.ok) throw new Error((result.error && result.error.message) || "Trace service error");
+          logEl.textContent = "Trace generated\n" + JSON.stringify(result.stats, null, 2);
+          DSAVisual.mount("#player", {
+            traceText: result.trace,
+            assetsBase: demoConfig.assetsBase,
+            sourceBase: demoConfig.sourceBase,
+            codeTrace: demoConfig.codeTrace,
+            animationSpeed: demoConfig.animationSpeed,
+            height: 620
+          });
+        }).catch(function (err) {
+          logEl.textContent = err.message;
+        });
+      });
+    </script>
+  </body>
+</html>
