@@ -38,11 +38,23 @@ Static interactive pages can load pre-generated traces without any backend.
 
 Full-chain arbitrary input requires a backend compatible with `POST /api/traces`.
 The backend does not have to be Node. If you use the provided Node reference service,
-configure compiler path in the trace service config, for example:
+configure compiler path in the trace service config.
+
+Windows example:
 
 ```json
 {
-  "compiler": "C:/mingw64/bin/g++.exe",
+  "compiler": "<path-to-g++>",
+  "cppStandard": "c++20",
+  "includeDirs": ["."]
+}
+```
+
+If the compiler command is already available in the service process `PATH`, a command name is enough:
+
+```json
+{
+  "compiler": "g++",
   "cppStandard": "c++20",
   "includeDirs": ["."]
 }
@@ -54,3 +66,8 @@ Examples:
 - `examples/api.html`
 - `examples/static-interactive.html`
 - `examples/full-chain.html`
+
+Licenses and notices:
+
+- `licenses/JSAV-MIT-license.txt`
+- `licenses/THIRD_PARTY_NOTICES.md`

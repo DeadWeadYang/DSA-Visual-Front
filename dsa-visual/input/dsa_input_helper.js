@@ -627,10 +627,33 @@
     this.collect();
   };
 
+  /**
+   * @namespace DSAVisualInputHelper
+   * @memberof js_input_helper_api
+   * @description Public API for the beginner-friendly algorithm input helper.
+   *
+   * The helper emits `dsa-input:submit` with `{ algorithmId, input, inputJson }`.
+   */
   window.DSAVisualInputHelper = {
+    /**
+     * Mount an input helper form.
+     * @memberof DSAVisualInputHelper
+     * @param {string|Element} target CSS selector or target element.
+     * @param {Object} options Input helper options.
+     * @param {string=} options.algorithmId Initial algorithm id.
+     * @param {Array<Object>=} options.catalog Algorithm catalog entries.
+     * @returns {InputHelper} Mounted helper instance.
+     */
     mount: function (target, options) {
       return new InputHelper(target, options || {});
     },
+    /**
+     * Parse a single catalog field using the helper's built-in parser.
+     * @memberof DSAVisualInputHelper
+     * @param {Object} field Catalog field definition.
+     * @param {string} raw Raw user input.
+     * @returns {Object} Parsed value, preview data and validation errors.
+     */
     parseField: parseField
   };
 })();

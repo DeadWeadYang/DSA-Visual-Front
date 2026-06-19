@@ -1,7 +1,7 @@
 {
   "name": "dsa-visual",
   "version": "2026-06-14-dist-1",
-  "builtAt": "2026-06-13T23:06:28.698Z",
+  "builtAt": "2026-06-19T19:00:55.819Z",
   "files": [
     {
       "path": "assets/build/JSAV.js",
@@ -41,7 +41,7 @@
     },
     {
       "path": "assets/ext/dsa_code_trace.js",
-      "bytes": 13414
+      "bytes": 14904
     },
     {
       "path": "assets/ext/ds_trace_player.js",
@@ -73,7 +73,7 @@
     },
     {
       "path": "dsa-visual.js",
-      "bytes": 17047
+      "bytes": 18786
     },
     {
       "path": "examples/api.html",
@@ -93,15 +93,23 @@
     },
     {
       "path": "input/dsa_algorithm_catalog.js",
-      "bytes": 12384
+      "bytes": 12957
     },
     {
       "path": "input/dsa_input_helper.js",
-      "bytes": 23263
+      "bytes": 24220
+    },
+    {
+      "path": "licenses/JSAV-MIT-license.txt",
+      "bytes": 1116
+    },
+    {
+      "path": "licenses/THIRD_PARTY_NOTICES.md",
+      "bytes": 1881
     },
     {
       "path": "README.md",
-      "bytes": 1297
+      "bytes": 1577
     }
   ],
   "entry": "dsa-visual.js",

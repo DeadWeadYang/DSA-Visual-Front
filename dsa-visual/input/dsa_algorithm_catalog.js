@@ -344,10 +344,26 @@
     return null;
   }
 
+  /**
+   * @namespace DSAAlgorithmCatalog
+   * @memberof js_input_helper_api
+   * @description Built-in algorithm catalog consumed by the input helper and trace service glue code.
+   */
   window.DSAAlgorithmCatalog = {
+    /**
+     * Return all built-in algorithm definitions.
+     * @memberof DSAAlgorithmCatalog
+     * @returns {Array<Object>} Shallow copy of catalog entries.
+     */
     all: function () {
       return catalog.slice();
     },
+    /**
+     * Find one algorithm definition by id.
+     * @memberof DSAAlgorithmCatalog
+     * @param {string} id Algorithm id, for example `sorting_quick`.
+     * @returns {Object|null} Catalog entry or null.
+     */
     byId: byId
   };
 })();

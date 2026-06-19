@@ -508,10 +508,55 @@
     });
   }
 
+  /**
+   * @namespace DSAVisual
+   * @memberof js_component_api
+   * @description Public browser API for embedding the DSA trace player.
+   *
+   * Common usage:
+   *
+   * ```js
+   * const player = DSAVisual.mount("#player", {
+   *   traceText,
+   *   assetsBase: "/dsa-visual/assets/",
+   *   sourceBase: "/sources/",
+   *   codeTrace: true,
+   *   animationSpeed: 120
+   * });
+   * player.setAnimationSpeed(90);
+   * ```
+   */
   window.DSAVisual = {
     version: DEFAULT_VERSION,
+    /**
+     * Mount a trace player into a DOM node.
+     * @memberof DSAVisual
+     * @param {string|Element} target CSS selector or target element.
+     * @param {Object} options Player options.
+     * @param {string=} options.traceText JSONL trace text.
+     * @param {Array<Object>=} options.events Parsed trace events.
+     * @param {string=} options.src URL of a JSONL trace file.
+     * @param {string=} options.assetsBase Base URL for bundled JSAV assets.
+     * @param {string=} options.sourceBase Base URL for C++ source files used by code trace.
+     * @param {boolean=} options.codeTrace Whether to show the code trace panel.
+     * @param {number|boolean=} options.animationSpeed Animation speed in milliseconds, or false to leave JSAV speed unchanged.
+     * @returns {TracePlayer} Mounted player instance.
+     */
     mount: mount,
+    /**
+     * Load JSAV and DSA Visual runtime dependencies.
+     * @memberof DSAVisual
+     * @param {Object=} options Dependency options.
+     * @param {string=} options.assetsBase Base URL for JSAV assets.
+     * @returns {Promise<void>} Promise resolved when dependencies are ready.
+     */
     ensureDependencies: ensureDependencies,
+    /**
+     * Parse JSONL trace text into event objects.
+     * @memberof DSAVisual
+     * @param {string} text JSONL trace text.
+     * @returns {Array<Object>} Parsed events.
+     */
     parseJSONL: function (text) {
       if (!window.parseDSTraceJSONL) {
         throw new Error("DSAVisual.parseJSONL requires ds_trace_player.js");

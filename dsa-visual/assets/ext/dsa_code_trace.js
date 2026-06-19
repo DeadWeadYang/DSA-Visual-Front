@@ -204,6 +204,56 @@
     return isNaN(n) ? 1 : n;
   }
 
+  function scrollChildIntoContainer(container, child, block) {
+    if (!container || !child) {
+      return;
+    }
+    if (typeof child.scrollIntoView === "function") {
+      var winX = window.pageXOffset || document.documentElement.scrollLeft || document.body.scrollLeft || 0;
+      var winY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      var saved = [];
+      var el = container.parentElement;
+      while (el) {
+        saved.push({
+          el: el,
+          left: el.scrollLeft,
+          top: el.scrollTop
+        });
+        el = el.parentElement;
+      }
+      child.scrollIntoView({
+        block: block === "nearest" ? "nearest" : "center",
+        inline: "nearest"
+      });
+      for (var i = 0; i < saved.length; i++) {
+        saved[i].el.scrollLeft = saved[i].left;
+        saved[i].el.scrollTop = saved[i].top;
+      }
+      window.scrollTo(winX, winY);
+      return;
+    }
+    var childTop = child.offsetTop;
+    var childBottom = childTop + child.offsetHeight;
+    var visibleTop = container.scrollTop;
+    var visibleBottom = visibleTop + container.clientHeight;
+
+    if (block === "center") {
+      container.scrollTop = Math.max(0, childTop - Math.floor((container.clientHeight - child.offsetHeight) / 2));
+      return;
+    }
+
+    if (block === "lower-center") {
+      container.scrollTop = Math.max(0, childTop - Math.floor(container.clientHeight * 0.58));
+      return;
+    }
+
+    if (childTop < visibleTop) {
+      container.scrollTop = childTop;
+    } else if (childBottom > visibleBottom) {
+      container.scrollTop = childBottom - container.clientHeight;
+    }
+  }
+
   function CodeTrace(options) {
     this.options = options || {};
     this.playerHost = typeof options.playerHost === "string"
@@ -285,9 +335,7 @@
     for (var i = 0; i < items.length; i++) {
       items[i].classList.toggle("is-active", i === idx);
     }
-    if (fromUser && items[idx] && typeof items[idx].scrollIntoView === "function") {
-      items[idx].scrollIntoView({ block: "nearest" });
-    }
+    scrollChildIntoContainer(this.framesEl, items[idx], "nearest");
     this.renderCode(this.frames[idx], fromUser);
   };
 
@@ -342,9 +390,7 @@
           (loc.func ? " | " + loc.func : "");
         self.sourceEl.innerHTML = html.join("");
         var primary = self.sourceEl.querySelector(".is-primary");
-        if (fromUser && primary && typeof primary.scrollIntoView === "function") {
-          primary.scrollIntoView({ block: "center" });
-        }
+        scrollChildIntoContainer(self.sourceEl, primary, "center");
       })
       .catch(function (err) {
         self.fileEl.textContent = "Failed to load " + normalizeSourcePath(file);
